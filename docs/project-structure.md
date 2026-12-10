@@ -7,8 +7,8 @@ Two independent Gradle builds connected via composite build:
 - **my-service/** - Quarkus application
 - **my-service-st/** - API client library and system tests
 
-The root `settings.gradle.kts` uses `includeBuild` to wire them together, allowing `my-service-st` to depend on
-`my-service` artifacts without a monolithic multi-project build.
+The root `settings.gradle.kts` uses `includeBuild` to combine them without a monolithic multi-project build.
+`my-service-st` has no code dependency on `my-service`; it talks to the running service over HTTP.
 
 ## Directory Structure
 
@@ -61,7 +61,7 @@ Single Quarkus project with JAX-RS resources following BCE/ECB architecture.
 
 - Quarkus REST (Jakarta REST)
 - MicroProfile Health
-- MicroProfile OpenTelemetry
+- JSON-P (Jakarta JSON Processing)
 
 ## `my-service-st/` - System Tests & API Client
 
@@ -76,9 +76,9 @@ as the service module.
 
 **Key dependencies:**
 
-- Quarkus REST Client
+- Quarkus REST Client with Jackson
 - MicroProfile REST Client
-- JUnit 5, AssertJ
+- JUnit, AssertJ
 
 ## `build-logic/` - Convention Plugins
 
